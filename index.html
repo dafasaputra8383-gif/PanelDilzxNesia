@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PANEL JASTEB VIIP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a1a;
+            font-family: 'Courier New', 'Monaco', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        /* Container halaman konfirmasi follow WA */
+        .follow-container {
+            width: 100%;
+            max-width: 550px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .follow-card {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid #25D366;
+            border-radius: 28px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.5);
+            animation: borderPulse 1s infinite;
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: #25D366; box-shadow: 0 0 5px #25D366; }
+            100% { border-color: #ffaa00; box-shadow: 0 0 20px #ffaa00; }
+        }
+
+        .follow-card h1 {
+            font-size: 2.4rem;
+            color: #ff5555;
+            text-shadow: 0 0 5px darkred;
+            margin-bottom: 1rem;
+        }
+
+        .follow-card p {
+            color: #ffbb99;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .channel-box {
+            background: #111;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #25D366;
+        }
+
+        .channel-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #25D366;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .channel-link {
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .channel-link input {
+            flex: 1;
+            background: black;
+            border: 1px solid #25D366;
+            color: #0f0;
+            padding: 10px;
+            font-family: monospace;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .btn-link {
+            background: #25D366;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .btn-link:active {
+            transform: scale(0.96);
+        }
+
+        .warning-text {
+            background: #330000;
+            padding: 12px;
+            border-left: 5px solid red;
+            margin: 15px 0;
+            font-size: 0.8rem;
+            color: #ffaaaa;
+        }
+
+        .confirm-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: 0.1s;
+            box-shadow: 0 0 12px red;
+        }
+
+        .confirm-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Halaman PANIC MODE (kelap-kelip + audio otomatis) */
+        .panic-mode {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        /* Efek strobe panik */
+        .panic-strobe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: strobeLight 0.05s step-start infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes strobeLight {
+            0% { background: #ff0000; }
+            20% { background: #000000; }
+            40% { background: #ff00ff; }
+            60% { background: #ffff00; }
+            80% { background: #00ffff; }
+            100% { background: #ff3300; }
+        }
+
+        .panic-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            animation: shakePanic 0.08s infinite, glitchText 0.15s infinite;
+            backdrop-filter: blur(4px);
+            background: rgba(0,0,0,0.75);
+            margin: 12vh auto;
+            width: 90%;
+            max-width: 700px;
+            border: 4px solid red;
+            box-shadow: 0 0 35px rgba(255,0,0,0.9);
+        }
+
+        @keyframes shakePanic {
+            0% { transform: translate(0,0) rotate(0deg); }
+            25% { transform: translate(4px,-3px) rotate(1deg); }
+            50% { transform: translate(-4px,2px) rotate(-1deg); }
+            75% { transform: translate(2px,3px) rotate(0.5deg); }
+            100% { transform: translate(-2px,-2px) rotate(-0.5deg); }
+        }
+
+        @keyframes glitchText {
+            0% { text-shadow: -2px 0 red, 2px 0 blue; }
+            50% { text-shadow: 3px -2px cyan, -3px 2px magenta; letter-spacing: 2px; }
+            100% { text-shadow: -3px 2px yellow, 3px -2px purple; }
+        }
+
+        .panic-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0000, #ffff00, #ff00cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textBlink 0.12s infinite alternate;
+        }
+
+        @keyframes textBlink {
+            0% { opacity: 1; }
+            100% { opacity: 0.6; text-shadow: 0 0 15px white; }
+        }
+
+        .panic-sub {
+            font-size: 1.5rem;
+            background: black;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border: 2px solid yellow;
+            color: #ff6666;
+            margin: 15px 0;
+        }
+
+        .owner-gear {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: gold;
+            font-size: 28px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            border: 2px solid orange;
+            backdrop-filter: blur(4px);
+        }
+
+        .audio-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: #0f0;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-family: monospace;
+            z-index: 99;
+            border-left: 3px solid lime;
+            pointer-events: none;
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @media (max-width: 600px) {
+            .panic-content h1 { font-size: 2.2rem; }
+            .panic-sub { font-size: 1rem; }
+            .channel-name { font-size: 1.2rem; }
+            .btn-link { font-size: 0.8rem; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Halaman KONFIRMASI FOLLOW SALURAN WHATSAPP -->
+    <div class="follow-container" id="followContainer">
+        <div class="follow-card">
+            <h1>PANEL JASTEB</h1>
+            <p>⚠️ AKSES WAJIB FOLLOW SALURAN WHATSAPP ⚠️</p>
+            <div class="channel-box">
+                <div class="channel-name">
+                    <span>📢 WHATSAPP CHANNEL</span>
+                </div>
+                <div class="channel-link">
+                    <input type="text" id="channelUrlInput" value="https://whatsapp.com/channel/0029VbC95nRJ93wX4cCL6p0d" readonly>
+                    <button class="btn-link" id="openChannelBtn">🔗 BUKA SALURAN WA</button>
+                </div>
+                <div class="warning-text" style="margin-top: 15px;">
+                    ⚡ WAJIB FOLLOW / JOIN saluran WhatsApp di atas.<br>
+                    Setelah selesai FOLLOW, tekan tombol KONFIRMASI di bawah.
+                </div>
+            </div>
+            <button class="confirm-btn" id="confirmFollowBtn">✅ SAYA SUDAH FOLLOW & MASUK ✅</button>
+            <div class="warning-text" style="margin-top: 15px; background:#1a1a2e;">
+                ❗ Dengan menekan tombol, Anda menyatakan sudah mengikuti saluran WhatsApp dan siap menggunakan akses
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman PANIC MODE (kelap-kelip + audio otomatis, tanpa tombol mulai) -->
+    <div class="panic-mode" id="panicMode">
+        <div class="panic-strobe"></div>
+        <div class="scanline"></div>
+        <div class="panic-content">
+            <h1>⚡ PANEL JASTEB ⚡</h1>
+            <div class="panic-sub">「 PANIC MODE : ACTIVE 」</div>
+            <div style="margin: 20px 0; background:#2a0000; padding: 8px; color:#ff8888;">
+                🔴 EFEK STROBE + SUARA VOLUME TINGGI 🔴
+            </div>
+            <div style="font-size: 0.8rem; background:#000; padding: 5px; border:1px solid red;">
+                ⚠️ PERINGATAN: JIKA MERASA TIDAK NYAMAN, TUTUP HALAMAN ⚠️
+            </div>
+        </div>
+        <div class="owner-gear" id="ownerGearPanic">⚙️</div>
+        <div class="audio-status" id="audioStatusPanic">🎧 MENGAKTIFKAN AUDIO PANIK...</div>
+    </div>
+
+    <script>
+        // ============= KONFIGURASI PANEL JASTEB =============
+        // SALURAN WHATSAPP ANDA
+        const CHANNEL_LINK = "https://whatsapp.com/channel/0029VbC95nRJ93wX4cCL6p0d";
+        const DEFAULT_AUDIO_URL = "https://files.catbox.moe/ce9vt4.mp3";
+        const OWNER_PASSWORD = "J4st3bP4n1c2025";
+        
+        let panicAudio = null;
+        let audioActive = false;
+        let currentAudioUrl = DEFAULT_AUDIO_URL;
+        
+        // Elemen DOM
+        const followContainer = document.getElementById('followContainer');
+        const panicModeDiv = document.getElementById('panicMode');
+        const openChannelBtn = document.getElementById('openChannelBtn');
+        const confirmBtn = document.getElementById('confirmFollowBtn');
+        const channelUrlInput = document.getElementById('channelUrlInput');
+        const audioStatusSpan = document.getElementById('audioStatusPanic');
+        const ownerGear = document.getElementById('ownerGearPanic');
+        
+        // Set link saluran
+        channelUrlInput.value = CHANNEL_LINK;
+        
+        // Buka saluran WhatsApp di tab baru
+        openChannelBtn.addEventListener('click', () => {
+            window.open(CHANNEL_LINK, '_blank');
+        });
+        
+        // Fungsi membuat objek audio (volume maksimal)
+        function createAudioObject(url) {
+            if (panicAudio) {
+                panicAudio.pause();
+                panicAudio.src = "";
+                panicAudio = null;
+            }
+            const audio = new Audio();
+            audio.src = url;
+            audio.loop = true;
+            audio.volume = 1.0;
+            audio.preload = "auto";
+            audio.onerror = () => {
+                if (audioActive) {
+                    audioStatusSpan.innerHTML = `❌ ERROR AUDIO! Link mungkin mati. Owner bisa ganti.`;
+                    audioStatusSpan.style.color = "#ff8888";
+                }
+            };
+            audio.oncanplaythrough = () => {
+                if (audioActive) {
+                    audio.play().catch(e => console.log("play retry"));
+                }
+            };
+            return audio;
+        }
+        
+        // Fungsi memulai audio dan efek (dipanggil setelah konfirmasi follow)
+        function startPanicWithAudio() {
+            // Sembunyikan halaman follow, tampilkan panic mode
+            followContainer.style.display = "none";
+            panicModeDiv.style.display = "block";
+            
+            // Load audio dari localStorage atau default
+            let savedUrl = localStorage.getItem("jasteb_audio_url");
+            if (!savedUrl) savedUrl = DEFAULT_AUDIO_URL;
+            currentAudioUrl = savedUrl;
+            panicAudio = createAudioObject(currentAudioUrl);
+            
+            // Mainkan audio otomatis (volume tinggi)
+            panicAudio.volume = 1.0;
+            const playPromise = panicAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    audioActive = true;
+                    audioStatusSpan.innerHTML = `🔥 SUARA PANIK AKTIF (VOLUME MAX) 🔥 [${currentAudioUrl.substring(0, 45)}...]`;
+                    audioStatusSpan.style.color = "#ff5555";
+                }).catch(err => {
+                    console.warn("Autoplay gagal? Seharusnya tidak karena ada interaksi tombol.", err);
+                    // Jika gagal, coba lagi karena user sudah klik tombol
+                    setTimeout(() => {
+                        panicAudio.play().catch(e => {});
+                    }, 100);
+                    audioActive = true;
+                    audioStatusSpan.innerHTML = `⚠️ MEMUTAR AUDIO... (Coba lagi)`;
+                });
+            }
+            
+            // Title berkedip panik
+            startPanicTitle();
+        }
+        
+        // Event konfirmasi follow: user sudah follow dan tekan tombol
+        confirmBtn.addEventListener('click', () => {
+            const userConfirmed = confirm("⚠️ KONFIRMASI AKHIR ⚠️\n\nApakah Anda YAKIN sudah mengikuti / join saluran WhatsApp tersebut?\n\nSetelah ini, anda dapat menggunakan akses sesuka hati");
+            if (userConfirmed) {
+                startPanicWithAudio();
+            }
+        });
+        
+        // Owner gear: ganti link audio (hanya owner)
+        function ownerSetAudio() {
+            const pwd = prompt("🔐 OWNER PANEL JASTEB 🔐\nMasukkan password owner:");
+            if (pwd === OWNER_PASSWORD) {
+                let newUrl = prompt("MASUKKAN URL AUDIO BARU (MP3/WAV):", currentAudioUrl);
+                if (newUrl === null) return;
+                if (newUrl.trim() === "") newUrl = DEFAULT_AUDIO_URL;
+                if (!newUrl.startsWith("http://") && !newUrl.startsWith("https://")) {
+                    alert("URL harus dimulai dengan http:// atau https://");
+                    return;
+                }
+                currentAudioUrl = newUrl;
+                localStorage.setItem("jasteb_audio_url", newUrl);
+                // Update audio jika sedang aktif
+                if (panicAudio && audioActive) {
+                    let wasPlaying = !panicAudio.paused;
+                    panicAudio.pause();
+                    panicAudio = createAudioObject(newUrl);
+                    if (wasPlaying) {
+                        panicAudio.play().catch(e => console.log("play ulang owner"));
+                    }
+                    audioStatusSpan.innerHTML = `🔊 OWNER ganti audio: ${newUrl.substring(0, 45)}...`;
+                } else if (panicAudio) {
+                    panicAudio = createAudioObject(newUrl);
+                }
+                alert(`URL audio berhasil diubah!\n${newUrl.substring(0, 80)}`);
+            } else {
+                alert("❌ AKSES DITOLAK! HANYA OWNER.");
+            }
+        }
+        
+        // Title berkedip panik
+        function startPanicTitle() {
+            const titles = ["🚨 PANEL JASTEB 🔴 PANIK", "💀 STROBE AKTIF 💀", "🔊 SUARA MAX 🔊", "⚡ PANEL PANIK ⚡"];
+            let idx = 0;
+            setInterval(() => {
+                document.title = titles[idx % titles.length];
+                idx++;
+            }, 700);
+        }
+        
+        // Event owner gear
+        if (ownerGear) {
+            ownerGear.addEventListener('click', (e) => {
+                e.stopPropagation();
+                ownerSetAudio();
+            });
+        }
+        
+        // Preload audio default
+        const preloader = new Audio();
+        preloader.src = DEFAULT_AUDIO_URL;
+        preloader.load();
+    </script>
+</body>
+</html>
